@@ -937,9 +937,9 @@ const CARDS=[
 {id:'ns_ncs',st:'school',g:[1,2],w:40,when:s=>CAL[s.slot].mo==='9월',text:'직업기초능력평가 날이에요. 의사소통, 수리, 문제해결 능력을 보는 시험이에요.',ch:[
  {t:'미리 기출 유형을 풀어 본다',fx:{study:1,flag:'ncs',stress:4},res:'공공기관 필기와 비슷한 유형이라 도움이 됐어요.'},
  {t:'평소 실력으로 본다',fx:{},res:'지문이 생각보다 길었어요.'}]},
-{id:'ns_kuma2',st:'school',g:[2],w:40,when:s=>CAL[s.slot].mo==='10월',text:'10월 말 자매학교 교류 주간이에요. 구마모토중앙고와 교류할 대표 학생을 뽑는대요.',ch:[
- {t:'교류 대표에 지원한다',fx:{stress:4},roll:{p:s=>.35+(s.flags.language?.25:0)+s.grades/400,ok:{flag:['language','network']},no:{},okT:'대표로 뽑혀 교류 행사에서 우리 학교를 소개했어요.',noT:'아쉽게 떨어졌지만 일본어 공부를 계속하기로 했어요.'}},
- {t:'응원 영상 편지만 보낸다',fx:{stress:-2},res:'일본 친구들이 고맙다는 답장을 보내왔어요.'}]},
+{id:'ns_kuma2',st:'school',g:[2],w:40,when:s=>CAL[s.slot].mo==='10월',text:'10월 말, 우리 학교 방문단이 일본 자매학교 구마모토중앙고를 찾아가요. 함께 갈 학생을 뽑는대요.',ch:[
+ {t:'방문단에 지원한다',fx:{stress:4},roll:{p:s=>.35+(s.flags.language?.25:0)+s.grades/400,ok:{flag:['language','network']},no:{},okT:'방문단에 뽑혀 구마모토중앙고에서 우리 학교와 학과를 소개했어요. 수업도 함께 들었어요.',noT:'아쉽게 떨어졌지만 다음 기회를 위해 일본어 공부를 시작했어요.'}},
+ {t:'다녀온 친구들의 이야기를 듣는다',fx:{stress:-2},res:'구마모토 이야기를 들으니 나도 꼭 가 보고 싶어졌어요.'}]},
 {id:'ns_open',st:'school',g:[1,2],w:40,when:s=>CAL[s.slot].mo==='11월',text:'입학상담 주간이에요. 중학생과 학부모님이 학교를 둘러보러 와요.',ch:[
  {t:'우리 과 홍보 도우미로 나선다',fx:{flag:'leader',skill:1,stress:3},res:'"언니 덕분에 이 학교에 오고 싶어졌어요"라는 말을 들었어요.'},
  {t:'학교 SNS에 올릴 학과 소개 영상을 찍는다',fx:{flag:'media'},res:'목련다온 계정에 올린 영상이 조회수 천 회를 넘었어요.'}]},
@@ -2893,7 +2893,9 @@ CD('ns_jinro').when=s=>/^(6월|10월)$/.test(CAL[s.slot].mo);CD('ns_jinro').w=40
 /* 학사일정 (2026학년도 연간 학사일정 기준) */
 {const M=(y,mo,fix,n)=>{const c=CAL.find(x=>x.y===y&&x.mo===mo);c.fix=fix;if(n)c.n=n;};
  M(1,'4월',['h_midterm','e_sports']);M(1,'5월',['ns_oath']);M(1,'10월',['h_midterm']);M(1,'12월',['h_final','e_festival']);
- M(2,'3월',['h_contest_sel','ns_club2','h_cert'],3);M(2,'10월',['h_midterm']);M(2,'12월',['h_final','e_festival']);}
+ M(2,'3월',['h_contest_sel','ns_club2','h_cert'],3);M(2,'6월',['h_contest_local','h_cert']);M(2,'10월',['h_midterm']);M(2,'12월',['h_final','e_festival']);}
+/* 충남상업경진대회는 6월, 충남기능경기대회는 4월 */
+CD('h_contest_local').when=s=>!!s.flags.contestSel&&CAL[s.slot].mo===(/상업/.test(CONTEST[s.dept].loc)?'6월':'4월');
 
 render();
 
